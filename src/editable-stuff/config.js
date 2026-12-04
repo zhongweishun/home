@@ -77,7 +77,7 @@ const leadership = {
 
 // SKILLS SECTION
 const skills = {
-  show: true,
+  show: false,
   heading: "Skills",
   hardSkills: [
     { name: "Python", value: 90 },
@@ -146,6 +146,15 @@ const portfolio = {
   note: "",
    list: [
       {
+      category: "Mobile App",
+      title: "Semantic irreversibility: how language models learn the arrow of time",
+      url: "https://irreversibility.ai/",
+      notes: "Language flows in one direction: scramble the order of a story's parts and it stops making sense. We introduce semantic irreversibility, a measure of how strongly a language model prefers text in its original order over versions whose intact semantic chunks are reversed. The measure follows a power law across corpora, and reveals that pre-training builds coherence from local syntax up to global discourse, while post-training sharpens it alongside reasoning ability — tracking task performance more closely than next-token prediction loss. Check out the paper's webpage at irreversibility.ai (linked below) and the 30-second video!",
+      thumbnail: require("../editable-stuff/irreversibility.png"),
+      videoUrl: "/irreversibility_30s.mp4",
+      repo: "https://github.com/zhongweishun/semantic-irreversibility-demo"
+     },
+    {
       category: "Mobile App",
       title: "Semantic chunking and the entropy of natural language",
       url: "https://arxiv.org/abs/2602.13194",

@@ -1,13 +1,38 @@
-import React from "react";
-import Carousel from "react-bootstrap/Carousel";
+import React, { useState } from "react";
 import { Jumbotron } from "./migration";
 
 // Each entry renders as: [num] title (link), then authors and venue flowing
 // naturally below it. No manual line breaks — text wraps to fit any screen.
+// category is "physics" or "neuro-ai" and drives the filter buttons.
 const publications = [
   {
-    num: 12,
+    num: 14,
     isNew: true,
+    href: "https://arxiv.org/abs/2612.05007",
+    title:
+      "Semantic Irreversibility: How Language Models Learn the Arrow of Time from Syntax to Reasoning",
+    authors: (
+      <>
+        Junang Li, <b>WZ</b>
+      </>
+    ),
+    venue: "arXiv:2612.05007",
+    category: "neuro-ai",
+  },
+  {
+    num: 13,
+    href: "https://arxiv.org/abs/2610.24788",
+    title: "Information Theory of Random Composition Trees",
+    authors: (
+      <>
+        Doron Sivan, <b>WZ</b>, Tankut Can, Mikhail Katkov, Misha Tsodyks
+      </>
+    ),
+    venue: "arXiv:2610.24788",
+    category: "neuro-ai",
+  },
+  {
+    num: 12,
     href: "https://arxiv.org/abs/2602.13194",
     title: "Semantic Chunking and the Entropy of Natural Language",
     authors: (
@@ -16,6 +41,7 @@ const publications = [
       </>
     ),
     venue: "arXiv:2602.13194",
+    category: "neuro-ai",
   },
   {
     num: 11,
@@ -28,6 +54,7 @@ const publications = [
       </>
     ),
     venue: "Physical Review Letters 134.23 (2025): 237402.",
+    category: "neuro-ai",
   },
   {
     num: 10,
@@ -39,6 +66,7 @@ const publications = [
       </>
     ),
     venue: "eLife 15 (2026).",
+    category: "neuro-ai",
   },
   {
     num: 9,
@@ -50,6 +78,7 @@ const publications = [
       </>
     ),
     venue: "arXiv:2401.06300",
+    category: "physics",
   },
   {
     num: 8,
@@ -61,6 +90,7 @@ const publications = [
       </>
     ),
     venue: "NeurIPS 2022",
+    category: "neuro-ai",
   },
   {
     num: 7,
@@ -72,6 +102,7 @@ const publications = [
       </>
     ),
     venue: "Physical Review Research 6.4 (2024): 043041.",
+    category: "physics",
   },
   {
     num: 6,
@@ -85,6 +116,7 @@ const publications = [
       </>
     ),
     venue: "Scientific reports 11.1 (2021): 1-11",
+    category: "physics",
   },
   {
     num: 5,
@@ -97,6 +129,7 @@ const publications = [
       </>
     ),
     venue: "ICML workshop (2020)",
+    category: "physics",
   },
   {
     num: 4,
@@ -108,6 +141,7 @@ const publications = [
       </>
     ),
     venue: "Neural computation (2020) 32 (6)",
+    category: "neuro-ai",
   },
   {
     num: 3,
@@ -120,6 +154,7 @@ const publications = [
       </>
     ),
     venue: "53rd Asilomar Conference on Signals, Systems, and Computers (2019)",
+    category: "neuro-ai",
   },
   {
     num: 2,
@@ -131,6 +166,7 @@ const publications = [
       </>
     ),
     venue: "J Stat Phys (2017) 167: 806",
+    category: "physics",
   },
   {
     num: 1,
@@ -142,20 +178,47 @@ const publications = [
       </>
     ),
     venue: "JHEP 1512 (2015) 179",
+    category: "physics",
   },
 ];
 
-const Leadership = ({ heading, message, img, imageSize }) => {
+const FILTERS = [
+  { key: "all", label: "All" },
+  { key: "physics", label: "Physics" },
+  { key: "neuro-ai", label: "Neuro + AI" },
+];
+
+const Leadership = ({ heading }) => {
+  const [filter, setFilter] = useState("all");
+  const shown =
+    filter === "all"
+      ? publications
+      : publications.filter((pub) => pub.category === filter);
+
   return (
     <Jumbotron
       id="leadership"
       className="m-0"
       style={{ backgroundColor: "white" }}
     >
-      <h2 className="display-4 pb-5 text-center">{heading}</h2>
-      <div className="row">
-        <div className="col-md-5">
-          {publications.map((pub) => (
+      <h2 className="display-4 pb-3 text-center">{heading}</h2>
+      <div className="text-center pb-4">
+        {FILTERS.map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            className={`btn ${
+              filter === f.key ? "btn-dark" : "btn-outline-dark"
+            } mx-1`}
+            onClick={() => setFilter(f.key)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+      <div className="row justify-content-center">
+        <div className="col-md-8">
+          {shown.map((pub) => (
             <div className="publication-entry" key={pub.num}>
               <span className="publication-num">
                 <b>[{pub.num}]</b>
@@ -171,29 +234,6 @@ const Leadership = ({ heading, message, img, imageSize }) => {
               </span>
             </div>
           ))}
-        </div>
-        <div className="col-md-7">
-          <Carousel>
-            {img.map((value, index) => {
-              return (
-                <Carousel.Item key={index}>
-                  <img
-                    className="d-block w-100 publication-fig"
-                    src={value.img}
-                    alt="First slide"
-                    width={imageSize.width}
-                    height={imageSize.height}
-                  />
-                  <Carousel.Caption>
-                    <h3>{value.label}</h3>
-                    <p>
-                      {value.paragraph}
-                    </p>
-                  </Carousel.Caption>
-                </Carousel.Item>
-              );
-            })}
-          </Carousel>
         </div>
       </div>
     </Jumbotron>

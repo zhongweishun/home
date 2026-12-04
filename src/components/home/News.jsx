@@ -13,7 +13,26 @@ const dummyNews = {
 
 const newsArray = [
   {
-    title: "(Latest) New preprint",
+    title: "(Latest) New preprint with Junang Li",
+    description: (
+      <>
+        Our new preprint&nbsp;
+        <em>“Semantic Irreversibility: How Language Models Learn the Arrow of Time from Syntax to Reasoning”</em>&nbsp;introduces a scale-resolved probe of how LLMs acquire linguistic order, from local syntax to global reasoning. Check out the paper&apos;s webpage at&nbsp;
+        <a
+          href="https://irreversibility.ai/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          irreversibility.ai
+        </a>
+        !
+      </>
+    ),
+    link: "https://arxiv.org/abs/2612.05007",
+    date: "2026-12-03"
+  },
+  {
+    title: "New preprint",
     description: (
       <>
         Our new preprint&nbsp;

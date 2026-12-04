@@ -5,23 +5,19 @@ import Row from "react-bootstrap/Row";
 import PortfolioCard from "./PortfolioCard";
 
 const Portfolio = ({ heading, list,note, quote }) => {
-    const mobileApps = list.filter((x) => x.category === 'Mobile App')
-    const alexaSkills = list.filter(x => x.category === 'Alexa Skills');
-    const machineLearning = list.filter(x => x.category === 'Machine Learning');
     return (
         <Jumbotron fluid id="portfolio" className="bg-light m-0  target-section">
           <Container className="">
-          
+
             <h2 className="display-4 pb-5 text-center">{heading}
             <div style={{"font-size": "1rem"}}><span>{note}</span></div>
             </h2>
-           
+
             {/* <div className="px-3 mb-1" >
                 <Quote quote={quote} />
              </div> */}
-            <PortfolioCategory products = {mobileApps} title="" imgHeight="270" />
-            {/* <PortfolioCategory products = {alexaSkills} title="Alexa Skills" imgHeight="200" /> */}
-            <PortfolioCategory products = {machineLearning} title="" imgHeight="270" />
+            {/* All cards in one row so they tile without a gap between groups */}
+            <PortfolioCategory products = {list} title="" imgHeight="270" />
         </Container>
         </Jumbotron>);
 };
