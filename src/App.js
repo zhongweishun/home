@@ -23,6 +23,7 @@ import Skills from "./components/home/Skills";
 // import BlogPost from "./components/blog/BlogPost";
 import GetInTouch from "./components/home/GetInTouch.jsx";
 import Leadership from "./components/home/Leadership.jsx";
+import ResearchSummary from "./components/home/ResearchSummary.jsx";
 import Portfolio from "./components/home/Portfolio";
 
 import Experience from "./components/home/Experience";
@@ -61,6 +62,7 @@ const Home = React.forwardRef((props, ref) => {
           specfic={repos.specificRepos}
         />
       )}
+      <ResearchSummary />
       {leadership.show && (
         <div id="publication">
         <Leadership
