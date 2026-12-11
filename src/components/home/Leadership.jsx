@@ -219,7 +219,12 @@ const Leadership = ({ heading }) => {
       <div className="row justify-content-center">
         <div className="col-md-8">
           {shown.map((pub) => (
-            <div className="publication-entry" key={pub.num}>
+            <div
+              className="publication-entry"
+              key={pub.num}
+              id={`pub-${pub.num}`}
+              style={{ scrollMarginTop: "5rem" }}
+            >
               <span className="publication-num">
                 <b>[{pub.num}]</b>
               </span>
