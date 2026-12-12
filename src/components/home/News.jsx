@@ -48,21 +48,9 @@ const newsArray = [
     description: (
       <>
         Our <em>PRL</em> paper&nbsp;
-        <em>“Random Tree Model of Meaningful Memory”</em>&nbsp;is chosen as one of the ten
-        highlights of the year by APS  <em>Physics Magazine</em>! Check out the press below. &nbsp;
-      </>
-    ),
-    link: "https://physics.aps.org/articles/v18/191",
-    tweet: "https://x.com/PhysicsMagazine/status/2001286126762393655",
-    date: "2025-12-24"
-  },
-  {
-    title: "Paper chosen as Editor's Suggestion at PRL",
-    description: (
-      <>
-        Our new paper&nbsp;
-        <em>“Random Tree Model of Meaningful Memory”</em>&nbsp;is published in <em>Physical&nbsp;Review&nbsp;Letters</em> and chosen as
-        an Editor’s Suggestion! Moreover, it is featured in the <em>Physics</em> magazine article&nbsp;
+        <em>“Random Tree Model of Meaningful Memory”</em>&nbsp;is chosen as one
+        of the ten highlights of the year by APS <em>Physics Magazine</em>!
+        Check out the article{" "}
         <em>
           <a
             href="https://physics.aps.org/articles/v18/117"
@@ -72,21 +60,22 @@ const newsArray = [
             “How we remember stories”
           </a>
         </em>{" "}
+        in the <em>Physics</em> magazine, and the{" "}
+        <a
+          href="https://www.ias.edu/ideas/ias-scholars-discover-universal-law-memory"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          IAS press release
+        </a>
         .
       </>
     ),
-    link: "https://journals.aps.org/prl/abstract/10.1103/g1cz-wk1l",
-    tweet: "https://x.com/WeishunZhong/status/1935470330660983045",
-    date: "2025-06-18"
-  },
-  {
-    title: "IAS press release highlights our recent work on memory",
-    description: "The IAS Communications team, along with guest writer Devorah Fischler, published a press release showcasing our recent work on memory. The article is also featured across IAS social media channels. Check it out!",
-    link: "https://www.ias.edu/ideas/ias-scholars-discover-universal-law-memory",
-    tweet: "https://x.com/the_IAS/status/1934984755658752207",
+    link: "https://physics.aps.org/articles/v18/191",
+    tweet: "https://x.com/PhysicsMagazine/status/2001286126762393655",
     instagram: "https://www.instagram.com/p/DLAXCjYxTqv/",
-    date: "2025-06-17"
-  }, 
+    date: "2025-12-24"
+  },
   {
     title: "See you at Cosyne 2025!",
     description: "I’ll be in Montreal from March 27 to April 2, 2025 for Cosyne 2025 (Computational and Systems Neuroscience). Please drop by my posters at 1-089, 2-029, and 3-046!",
@@ -94,32 +83,27 @@ const newsArray = [
     date: "2025-03-26"
 },
   {
-    title: "Zoom seminar on Quantum Neural Networks",
-    description: "I had the pleasure of presenting my recent work on QNNs during a zoom seminar hosted by OSU and Harvard. Many thanks to Kaifeng for the kind invitation!",
+    title: "Elife paper with video illustrations",
+    description: "Check out the tweet and instagram posts below for video illustrations of my paper 'Synaptic Theory of Chunking in Working Memory'.",
+    link: "https://elifesciences.org/reviewed-preprints/109538",
+    tweet: "https://x.com/WeishunZhong/status/1827237443386397145",
+    instagram: "https://www.instagram.com/p/C_0j_SgR7MN/",
+    date: "2026-01-09"
+  },
+  {
+    title: "Preprint on Quantum Neural Networks",
+    description: "Check out my preprint on quantum neural networks as quantum information decoders! I also had the pleasure of presenting this work during a zoom seminar hosted by OSU and Harvard — many thanks to Kaifeng for the kind invitation. Watch the talk below!",
+    link: "https://arxiv.org/abs/2401.06300",
+    tweet: "https://x.com/WeishunZhong/status/1746974293500551486",
     videoUrl: "/QNN_talk.mp4",
     date: "2025-01-28"
-  }, 
+  },
   {
     title: "Paper published",
     description: "My work on many-body localized hidden generative models has been published in Physical Review Research. Check it out!",
     link: "https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.6.043041",
     tweet: "https://x.com/WeishunZhong/status/1848535500392460561",
     date: "2024-10-21"
-  }, 
-  {
-    title: "Preprint with video illustrations",
-    description: "Check out the tweet and instagram posts below for video illustrations of my new preprint 'Hierarchical Working Memory and a New Magic Number'.",
-    link: "https://arxiv.org/abs/2408.07637",
-    tweet: "https://x.com/WeishunZhong/status/1827237443386397145",
-    instagram: "https://www.instagram.com/p/C_0j_SgR7MN/",
-    date: "2024-09-12"
-  }, 
-  {
-    title: "New preprint",
-    description: "Check out my new preprint on quantum neural networks.",
-    link: "https://arxiv.org/abs/2401.06300",
-    tweet: "https://x.com/WeishunZhong/status/1746974293500551486",
-    date: "2024-01-14"
   }, 
   {
     title: "New Journey",
@@ -149,7 +133,10 @@ const NewsSection = ({ heading }) => {
 
   useEffect(() => {
     // Set the news directly. If you have an API or some other mechanism in the future, fetch the news here.
-    setNewsItems(newsArray);
+    // Newest first, regardless of the order entries are written in above.
+    setNewsItems(
+      [...newsArray].sort((a, b) => new Date(b.date) - new Date(a.date))
+    );
   }, []);
 
   return (

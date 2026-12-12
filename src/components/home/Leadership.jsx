@@ -54,6 +54,7 @@ const publications = [
       </>
     ),
     venue: "Physical Review Letters 134.23 (2025): 237402.",
+    highlight: "Top ten highlights in Physics of 2025",
     category: "neuro-ai",
   },
   {
@@ -235,6 +236,14 @@ const Leadership = ({ heading }) => {
                 </a>
                 <span className="publication-authors">
                   {pub.authors}, <i>{pub.venue}</i>
+                  {pub.highlight && (
+                    <>
+                      {" "}
+                      <b>
+                        (<i>{pub.highlight}</i>)
+                      </b>
+                    </>
+                  )}
                 </span>
               </span>
             </div>

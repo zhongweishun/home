@@ -63,7 +63,13 @@ const Navigation = React.forwardRef((props, ref) => {
             target="_blank"
             rel="noreferrer noopener"
           >
-            Resume
+            CV
+          </NavLink>
+          <NavLink
+            className="nav-item lead"
+            href={process.env.PUBLIC_URL + "/#research"}
+          >
+            Research
           </NavLink>
           {leadership.show && (
             <NavLink
@@ -72,7 +78,7 @@ const Navigation = React.forwardRef((props, ref) => {
             >
               Publications
             </NavLink>
-          )}               
+          )}
           {repos.show && (
 
           <NavLink

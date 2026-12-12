@@ -59,20 +59,46 @@ const AboutMe = ({ heading, message, link, imgSize, resume }) => {
           {"Before my journey in statistical physics, I started as an undergraduate student at University of Michigan-Ann Arbor studying high energy physics with "}<a href="https://lsa.umich.edu/physics/people/faculty/jimliu.html" target="_blank">James Liu</a>{"."}
           </p>
           
-          {resume && (
-            <p className="lead text-center">
+          <p className="lead text-center">
+            <a
+              className="btn btn-outline-dark btn-lg m-1"
+              href="https://github.com/zhongweishun"
+              target="_blank"
+              rel="noreferrer noopener"
+              role="button"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <i className="fab fa-github" />
+            </a>
+            {resume && (
               <a
-                className="btn btn-outline-dark btn-lg"
+                className="btn btn-outline-dark btn-lg m-1"
                 href={resume}
                 target="_blank"
                 rel="noreferrer noopener"
                 role="button"
-                aria-label="Resume/CV"
+                aria-label="CV"
               >
-                Resume
+                CV
               </a>
-            </p>
-          )}
+            )}
+            <a
+              className="btn btn-outline-dark btn-lg m-1"
+              href="https://scholar.google.com/citations?hl=en&user=6GECcgwAAAAJ&view_op=list_works&sortby=pubdate"
+              target="_blank"
+              rel="noreferrer noopener"
+              role="button"
+              aria-label="Google Scholar"
+              title="Google Scholar"
+            >
+              <img
+                src={require("../../editable-stuff/google_scholar_icon.png")}
+                alt="Google Scholar"
+                style={{ height: "1.4em", verticalAlign: "-0.25em" }}
+              />
+            </a>
+          </p>
         </div>
       </div>
     </Jumbotron>
