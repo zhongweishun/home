@@ -61,7 +61,7 @@ const NewsCard = ({ value }) => {
                 onClick={() => handleShow("twitter")}
                 className="btn btn-outline-secondary mr-3"
               >
-                <i className="fab fa-twitter" />
+                <i className="fab fa-x-twitter" />
               </button>
             )}
 
@@ -214,7 +214,7 @@ export default NewsCard;
 //                 onClick={() => handleShow("twitter")}
 //                 className="btn btn-outline-secondary mr-3"
 //               >
-//                 <i className="fab fa-twitter" />
+//                 <i className="fab fa-x-twitter" />
 //               </button>
 //             )}
 //             {instagram && (

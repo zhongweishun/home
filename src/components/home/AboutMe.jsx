@@ -98,6 +98,17 @@ const AboutMe = ({ heading, message, link, imgSize, resume }) => {
                 style={{ height: "1.4em", verticalAlign: "-0.25em" }}
               />
             </a>
+            <a
+              className="btn btn-outline-dark btn-lg m-1"
+              href="https://x.com/WeishunZhong"
+              target="_blank"
+              rel="noreferrer noopener"
+              role="button"
+              aria-label="X (Twitter)"
+              title="X (Twitter)"
+            >
+              <i className="fab fa-x-twitter" />
+            </a>
           </p>
         </div>
       </div>
