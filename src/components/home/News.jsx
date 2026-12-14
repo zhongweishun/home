@@ -17,7 +17,7 @@ const newsArray = [
     description: (
       <>
         Our new preprint&nbsp;
-        <em>“Semantic Irreversibility: How Language Models Learn the Arrow of Time from Syntax to Reasoning”</em>&nbsp;introduces a scale-resolved probe of how LLMs acquire linguistic order, from local syntax to global reasoning. Check out the paper&apos;s webpage at&nbsp;
+        <em>“Semantic Irreversibility: How Language Models Learn the Arrow of Time from Syntax to Reasoning”</em>&nbsp;uses ideas from non-equilibrium statistical mechanics to introduce a scale-resolved probe of how LLMs acquire linguistic order, from local syntax to global reasoning. Check out the paper&apos;s webpage at&nbsp;
         <a
           href="https://irreversibility.ai/"
           target="_blank"
