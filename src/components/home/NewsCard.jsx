@@ -1,9 +1,68 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Col from "react-bootstrap/Col";
 import Card from "react-bootstrap/Card";
 import Modal from "react-bootstrap/Modal";
 import Skeleton from "react-loading-skeleton";
-import { Tweet } from "react-tweet";
+
+// Embeds a post using X's official embed page. The frame reports its own
+// height via postMessage; until then it shows at a default height. The link
+// below stays as a fallback if the embed is blocked or the post is gone.
+const XPost = ({ url }) => {
+  const frameRef = useRef(null);
+  const [height, setHeight] = useState(520);
+  const [missing, setMissing] = useState(false);
+  const id = url.split("/status/")[1].split(/[/?]/)[0];
+
+  useEffect(() => {
+    const onMessage = (event) => {
+      if (event.origin !== "https://platform.twitter.com") return;
+      if (!frameRef.current || event.source !== frameRef.current.contentWindow)
+        return;
+      let data = event.data;
+      if (typeof data === "string") {
+        try {
+          data = JSON.parse(data);
+        } catch (e) {
+          return;
+        }
+      }
+      const embed = data && data["twttr.embed"];
+      const params = embed && embed.params && embed.params[0];
+      if (embed && embed.method === "twttr.private.resize" && params && params.height) {
+        // The reported height excludes the page's own margins.
+        setHeight(Math.ceil(params.height) + 16);
+      }
+      if (embed && embed.method === "twttr.private.no_results") {
+        setMissing(true);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
+  return (
+    <div>
+      <iframe
+        ref={frameRef}
+        title="Post on X"
+        src={`https://platform.twitter.com/embed/Tweet.html?id=${id}&dnt=true`}
+        style={{
+          width: "100%",
+          height,
+          border: 0,
+          display: missing ? "none" : "block",
+        }}
+        allowFullScreen
+      />
+      <p className="text-center small mt-2 mb-0">
+        {missing && "This post could not be embedded. "}
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          View this post on X
+        </a>
+      </p>
+    </div>
+  );
+};
 
 const NewsCard = ({ value }) => {
   const {
@@ -112,7 +171,7 @@ const NewsCard = ({ value }) => {
         )}
         {modalContent === "twitter" && tweet && (
           <Modal.Body>
-            <Tweet id={tweet.split("/status/")[1].split("/")[0]} />
+            <XPost url={tweet} />
           </Modal.Body>
         )}
         {modalContent === "video" && videoUrl && (
