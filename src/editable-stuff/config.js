@@ -172,7 +172,7 @@ const portfolio = {
               a universal, scale-invariant limit for long narratives, where semantic abstraction emerges naturally as a consequence of the scale-invariance.",
       thumbnail:"/RTM.png",
       videoUrl:"/RTM_1minute.mp4",
-      repo: "https://github.com/zhongweishun/RandomTreeModel_PRL?_gl=1*nruass*_gcl_au*MTQ1MDE2Nzk2OC4xNzQ5NzgyODAyLjEyMzUwMTcxNjQuMTc1MDI4MTAwOS4xNzUwMjgxMDA5*_ga*MjAzMjEwNzA3Mi4xNzI2MDE1OTc4*_ga_ZS5V2B2DR1*czE3NTAyODAwNjkkbzUkZzEkdDE3NTAyODEwMDkkajI3JGwwJGg2NjUxNjQyNzE"
+      repo: "https://github.com/zhongweishun/RandomTreeModel_PRL"
      },
     {
       category: "Mobile App",
